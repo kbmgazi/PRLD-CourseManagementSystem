@@ -1,0 +1,36 @@
+// Calculates weighted marks and identifies qualification status.
+SemesterMark()
+    declaration
+        // constant variables
+        num intTESTWEIGHT = 0.40
+        num intASSIGNMENT1WEIGHT = 0.25
+        num intASSIGNMENT2WEIGHT = 0.35
+        num i
+        num intTest[30]
+        num intAssignment1 [30]
+        num intAssignment2[30]
+
+    for i = 0 to 29 step 1
+        intTest[i] = intTestMark[i] * 0.40
+        intAssignment1[i] = intAssign1[i] * 0.25
+        intAssignment2[i] = intAssign2[i] * 0.35
+    endfor
+
+    for i = 0 to 29 step 1
+        intSemesterMark[i] = intTest[i] + intAssignment1[i] + intAssignment2[i]
+    endfor
+return
+
+DisplayQualificationReport()
+    declaration
+        num i
+        
+    for i = 0 to 29 step 1
+        output "Subject: ", strSubjectCodes[i], " | Student ID: ", intResultStudentID[i]
+        if intSemesterMark[i] < 40 then
+            output "Status: DOES NOT QUALIFY for exam."
+        else
+            output "Status: QUALIFIED for exam."
+        endif
+    endfor
+return
