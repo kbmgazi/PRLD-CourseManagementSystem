@@ -1,0 +1,53 @@
+sortStudentData()
+    declaration
+        num i, j
+        string strTempName [30], strTempStanding [30]
+        num intTempID [30], intTempMark[30]
+        
+    for i = 0 to 29 step 1
+        for j = 0 to 28 step 1 // Corrected inner loop identifier bounds logic contextually
+            // Sorting in ascending order
+            if strSurname[i] > strSurname[i + 1] then
+                // Sorting surname
+                strTempName[i] = strSurname[i]
+                strSurname[i] = strSurname[i+1]
+                strSurname[i+1] = strTempName[i]
+                
+                // Sorting name
+                strTempName[i] = strFirstName[i]
+                strFirstName[i] = strFirstName[i+1]
+                strFirstName[i+1] = strTempName[i]
+                
+                // Sorting student number
+                intTempID[i] = intStudentNum[i]
+                intStudentNum[i] = intStudentNum[i+1]
+                intStudentNum[i+1] = intTempID[i]
+                
+                // Sorting final mark
+                intTempMark[i] = intFinalMark[i]
+                intFinalMark[i] = intFinalMark[i+1]
+                intFinalMark[i+1] = intTempMark[i]
+                
+                // Sorting academic standing
+                strTempStanding[i] = strAcademicStanding[i]
+                strAcademicStanding[i] = strAcademicStanding[i+1]
+                strAcademicStanding[i+1] = strTempStanding[i]
+            endif
+        endfor
+    endfor
+    
+    // Output sorted student data
+    for i = 0 to 29 step 1
+        output "Student Number:", intResultStudentID[i]
+        output "Name:", strFirstName[i]
+        output "Surname:", strSurname[i]
+        output "Final Mark:", intFinalMark[i]
+        output "Standing:", strAcademicStanding[i]
+    endfor
+return
+
+/* Bubble sort justification:
+- It is easier to read and maintain code.
+- It is efficient for small data sets like 30 records.
+- It is good for syncing 1D parallel arrays and handles strings and numerics well.
+*/
