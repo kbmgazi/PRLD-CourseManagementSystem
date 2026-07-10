@@ -1,0 +1,35 @@
+SubjectEvaluation()
+    string strSearchSubj
+    num intCountPass = 0
+    num intCountFail = 0
+    num intCountRisk = 0
+    boolean found = false
+    num intRiskStudents
+    
+    output "Enter the Subject name or code"
+    input strSearchSubj
+    
+    for i = 0 to 29 step 1
+        if strSearchSubj = strSubjectName[i] OR strSearchSubj = strSubjectCodes[i] then
+            if intFinalMark[i] >= 50 then
+                found = true
+                output "Subject Found"
+                intCountPass = intCountPass + 1
+            else
+                intCountFail = intCountFail + 1
+            endif
+            if intFinalMark[i] < 30 then
+                intCountRisk = intCountRisk + 1
+            endif
+        endif
+    endfor
+    
+    intRiskStudents = (intCountRisk / 10) * 100
+    if found == false then
+    endif
+    
+    output "Subject Not Found"
+    output "Student at Risk:", intRiskStudents
+    output "Student who passed:", intCountPass
+    output "Students who failed:", intCountFail
+return
