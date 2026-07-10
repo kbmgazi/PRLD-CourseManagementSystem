@@ -1,0 +1,80 @@
+start
+    Declarations
+        // Table 2: Student Profile Arrays (Size 10)
+        num intStudNum[5] = 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+        string strFirstName[5] = "John", "Jack", "Jane", "Jennifer", "Jacqui", "Jax", "Jade", "Joey", "Joe", "Jessie"
+        string strSurname[5] = "Grey", "Segal", "Franks", "Ophirton", "Adam", "Wexler", "Gunther", "Sparks", "Helm", "Morella"
+
+        // Subject information arrays for table 2
+        string strSubjCode[6] = "PROG1A", "INFOSSI", "DATABSI"
+        string strSubjName[6] = "Programming 1A", "Information Systems 1", "Databases 1"
+
+        // Table 3: Performance Parallel Arrays (Size 30)
+        string strSubjectCodes[7]
+        num intTestMark[7]
+        num intAssign1[7]
+        num intAssign2[7]
+        num intResultStudentID[7]
+
+        // Additional calculated/report arrays for Table 3
+        num intSemesterMark[7]
+        num intExamMark[7]
+        num intFinalMark[7]
+        string strAcademicStanding[7]
+        string strSubjectName[7]
+
+        // Program control and input variables
+        num intAvg
+        string subject
+        num intOption
+        string strAssessmentType
+
+    // 1. Housekeeping: Priming Input [8-10]
+    output "Select the following action (or 0 to quit):"
+    output "1. Input Student Results"
+    output "2. Calculate Semester Mark"
+    output "3. Calculate Assessment Average"
+    output "4. Enter Exam Marks"
+    output "5. Calculate Final Mark"
+    output "6. Check Academic Standing"
+    output "7. Print Academic Standing Report"
+    output "8. Subject Evaluation"
+    output "9. Sort Student Data"
+    input intOption
+
+    // 2. Detail Loop [11-13]
+    while intOption <> 0
+        if intOption = 1 then
+            InputStudentResults()
+        else if intOption = 2 then
+            SemesterMark()
+        else if intOption = 3 then
+            output "Enter the subject you want the Average for:"
+            input subject
+            output "Enter the Assessment type (Test, Assignment1, Assignment2):"
+            input strAssessmentType
+            
+            // Corrected method call: Passing arguments by name only [4, 14]
+            intAvg = getAssessmentAverage(subject, strAssessmentType, strSubjectCodes, intTestMark, intAssign1, intAssign2, intResultStudentID)
+            output "The average is: ", intAvg
+        else if intOption = 4 then
+            InputExamMark()
+        else if intOption = 5 then
+            FinalMark()
+        else if intOption = 6 then
+            AcademicStanding()
+        else if intOption = 7 then
+            DisplayFinalReport()
+        else if intOption = 8 then
+            SubjectEvaluation()
+        else if intOption = 9 then
+            sortStudentData()
+        else
+            output "Entered value is invalid"
+        endif
+
+        // CRITICAL: Alter loop control variable to avoid infinite loop [3, 15]
+        output "Select next action (1-9) or 0 to quit:"
+        input intOption
+    endwhile
+stop
