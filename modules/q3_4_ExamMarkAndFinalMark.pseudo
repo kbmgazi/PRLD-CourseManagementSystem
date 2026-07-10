@@ -1,0 +1,83 @@
+InputMark()
+    declaration
+        num i
+        
+    // Exam entry validating
+    for i = 0 to 29 step 1
+        output "Student ID:", intResultStudentID[i]
+        if intSemesterMark[i] >= 40 then
+            output "Subject:", strSubjectCodes[i]
+            output "Please Enter Exam Mark"
+            input intExamMark[i]
+        else
+            intExamMark[i] = 0
+            output "Student", intResultStudentID[i], "do not qualify for the", strSubjectCodes[i], "exam"
+        endif
+    endfor
+return
+
+FinalMark()
+    declaration
+        num i
+        
+    intFinalMark[i] = (intSemesterMark[i] + intExamMark[i]) / 2
+    for i = 0 to 29 step 1
+    endfor
+    
+    for i = 0 to 29 step 1
+        output intFinalMark[i]
+    endfor
+return
+
+AcademicStanding()
+    declaration
+        num i
+        num count
+        boolean bolBonus [30] = false
+        
+    // Introduced a loop because "finalMark" is an array
+    for i = 0 to 29 step 1
+        if intFinalMark[i] >= 80 AND intFinalMark[i] <= 100 then
+            strAcademicStanding [i] = "Distinction"
+        else if intFinalMark[i] >= 60 AND intFinalMark[i] <= 79 then
+            strAcademicStanding [i] = "Merit"
+        else if intFinalMark[i] >= 50 AND intFinalMark[i] <= 59 then
+            strAcademicStanding[i] = "Pass"
+        else
+            strAcademicStanding[i] = "Fail"
+        endif
+    endfor
+    
+    // Modification (adding bonus mark where applicable)
+    for i = 0 to 29 step 1
+        if intFinalMark[i] >= 80 AND intFinalMark[i] <= 100 then
+            bolBonus[i] = true
+            intFinalMark[i] = intFinalMark[i] + 0.05
+            count = count + 1
+        else if intFinalMark[i] > 70 AND intFinalMark[i] <= 79 then
+            bolBonus[i] = true
+            intFinalMark[i] = intFinalMark[i] + 0.05
+            count = count + 1
+        else
+            output "Student don't qualify for bonus mark"
+            intFinalMark[i] = intFinalMark[i] + 0
+        endif
+    endfor
+    output "Number of Student who got bonus mark:", count
+return
+
+AcademicStandingReport()
+    declaration
+        num i
+        
+    for i = 0 to 29 step 1
+        output "Academic Standing Report"
+        output intResultStudentID[i]
+        output strSubjectCodes[i]
+        output intTestMark[i]
+        output intAssign1 [i]
+        output intAssign2[i]
+        output intExamMark[i]
+        output strAcademicStanding [i]
+    endfor
+return
