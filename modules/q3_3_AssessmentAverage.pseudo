@@ -1,0 +1,31 @@
+num getAssessmentAverage(string strSubjectCodes [30], num intTestMark[30], num intAssign1[30], num intAssign2[30], num intResultStudentID [30])
+    declarations
+        num total = 0
+        num count = 0
+        num average = 0
+        num i
+        
+    // Iterate through the parallel arrays to find matching subject records
+    for i = 0 to 29 step 1
+        if strSubjectCodes[i] = subject AND strAssessmentType = "Test" then
+            total = total + intTestMark[i]
+            count = count + 1
+        endif
+        if strSubjectCodes[i] = subject AND strAssessmentType = "Assignment1" then
+            total = total + intAssign1[i]
+            count = count + 1
+        endif
+        if strSubjectCodes[i] = subject AND strAssessmentType = "Assignment2" then
+            total = total + intAssign2[i]
+            count = count + 1
+        endif
+    endfor
+    
+    // Calculate average
+    if i > 0 then
+        average = total / count
+    endif
+    
+    // Display the average and assessment type to administration
+    output "Subject: ", subject, "Assessment Type: ", strAssessmentType, "Average: ", average, "%"
+return average
